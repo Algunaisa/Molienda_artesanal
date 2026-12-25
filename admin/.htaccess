@@ -1,0 +1,6 @@
+DirectoryIndex index.php
+Options -Indexes
+
+<FilesMatch "^(config\.local\.php|config\.example\.php|README\.md|\.gitignore)$">
+  Require all denied
+</FilesMatch>

@@ -1,6 +1,10 @@
-# Secretos de despliegue (NO subir a GitHub)
+# Secretos y datos locales (NO subir a GitHub)
 deploy/.env
 server/.env
+admin/config.local.php
+admin/data/*
+!admin/data/.htaccess
+!admin/data/.gitkeep
 
 # Python
 __pycache__/

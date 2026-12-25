@@ -208,6 +208,8 @@
         link.href = mapUrl;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
+        link.setAttribute('data-track', 'bazar_ver_mapa');
+        link.setAttribute('data-track-detail', String(b.titulo || 'Bazar'));
         link.appendChild(document.createTextNode('Ver ubicación'));
         link.appendChild(icon('#i-arrow'));
         info.appendChild(link);

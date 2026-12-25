@@ -22,16 +22,25 @@ REPO = Path(__file__).resolve().parent.parent
 BASE_DIR = Path(__file__).resolve().parent
 
 # Solo se publica lo necesario para el sitio.
-# El orden importa: primero recursos (assets, css, js) e index.html al final.
+# El orden importa: primero recursos (assets, css, js, admin) e index.html al final.
 PUBLIC_PATHS = [
     "assets",
     "css",
     "js",
+    "admin",
     "robots.txt",
     "sitemap.xml",
     "favicon.svg",
     "index.html",
 ]
+
+# Archivos que nunca se suben (secretos o datos que viven solo en el servidor).
+SKIP_EXACT = {
+    "admin/config.local.php",
+    "admin/data/login_attempts.json",
+}
+# De admin/data solo se publica la protección (.htaccess) y el marcador de carpeta.
+ALLOW_DATA_FILES = {"admin/data/.htaccess", "admin/data/.gitkeep"}
 
 
 def load_env() -> dict[str, str]:
@@ -74,7 +83,7 @@ def versioned_index(version: str) -> bytes:
     con cada deploy, los cambios de config.js / estilos / scripts se ven de inmediato.
     """
     html = (REPO / "index.html").read_text(encoding="utf-8")
-    for asset in ("css/styles.css", "js/config.js", "js/main.js"):
+    for asset in ("css/styles.css", "js/config.js", "js/main.js", "js/analytics.js"):
         pattern = re.compile(re.escape(asset) + r"(\?v=[^\"']*)?")
         html = pattern.sub(lambda m: f"{asset}?v={version}", html)
     return html.encode("utf-8")
@@ -90,9 +99,20 @@ def collect_files() -> list[tuple[Path, str]]:
                 if not file.is_file():
                     continue
                 rel = file.relative_to(REPO)
-                if any(part.startswith(".") or part == "__pycache__" for part in rel.parts):
+                rel_posix = rel.as_posix()
+                # Secretos y datos del panel: nunca se sobreescriben desde el repo.
+                if rel_posix in SKIP_EXACT:
                     continue
-                files.append((file, rel.as_posix()))
+                if rel_posix.startswith("admin/data/") and rel_posix not in ALLOW_DATA_FILES:
+                    continue
+                # Se omiten archivos ocultos (ej. .env, .git) salvo los .htaccess/.gitkeep.
+                if any(
+                    (part.startswith(".") and part not in (".htaccess", ".gitkeep"))
+                    or part == "__pycache__"
+                    for part in rel.parts
+                ):
+                    continue
+                files.append((file, rel_posix))
         elif path.is_file():
             files.append((path, item))
         else:

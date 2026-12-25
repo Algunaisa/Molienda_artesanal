@@ -32,9 +32,10 @@
   <link rel="stylesheet" href="css/styles.css?v=2">
   <script src="js/config.js?v=2" defer></script>
   <script src="js/main.js?v=2" defer></script>
+  <script src="js/analytics.js?v=2" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido" data-track-ignore>Saltar al contenido</a>
 
   <!-- ===== Sprite de iconos ===== -->
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
@@ -178,9 +179,9 @@
   </svg>
 
   <!-- ===== Header ===== -->
-  <header class="site-header" id="header">
+  <header class="site-header" id="header" data-track-section="header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio" aria-label="Molienda Artesanal — ir al inicio">
+      <a class="brand" href="#inicio" aria-label="Molienda Artesanal — ir al inicio" data-track="header_inicio">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 24 24"><use href="#i-anise"/></svg>
         </span>
@@ -196,15 +197,15 @@
         <a href="#oficio">Oficio</a>
         <a href="#bazares">Bazares</a>
         <a href="#contacto">Contacto</a>
-        <a class="nav-cta" href="#redes">Síguenos</a>
+        <a class="nav-cta" href="#redes" data-track="menu_siguenos">Síguenos</a>
       </nav>
 
-      <a class="btn btn-primary btn-small header-cta" href="#redes">
+      <a class="btn btn-primary btn-small header-cta" href="#redes" data-track="header_siguenos">
         <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
         Síguenos
       </a>
 
-      <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú">
+      <button class="nav-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú" data-track-ignore>
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -212,7 +213,7 @@
 
   <main id="contenido" tabindex="-1">
     <!-- ===== Hero ===== -->
-    <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <section class="hero" id="inicio" data-track-section="inicio" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="eyebrow"><svg class="eyebrow-star" aria-hidden="true"><use href="#i-star"/></svg> Infusiones &amp; especias de temporada</p>
@@ -220,11 +221,11 @@
           <p class="lead">Mezclas artesanales de infusiones y especias que cambian con cada estación. Seleccionamos, tostamos y molemos en pequeños lotes; te las llevamos directo del bazar a tu cocina.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#redes">
+            <a class="btn btn-primary" href="#redes" data-track="hero_siguenos">
               <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
               Síguenos en redes
             </a>
-            <a class="btn btn-ghost" href="#temporada">
+            <a class="btn btn-ghost" href="#temporada" data-track="hero_ver_temporada">
               Ver la temporada
               <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg>
             </a>
@@ -498,7 +499,7 @@
     <p class="sr-only">Ingredientes que trabajamos: anís estrella, canela, clavo, cardamomo, cúrcuma, jengibre, pimienta gorda, chile guajillo, romero, manzanilla, hibisco y cáscara de naranja, entre otros de temporada.</p>
 
     <!-- ===== Redes sociales ===== -->
-    <section class="section socials" id="redes" aria-labelledby="redes-title">
+    <section class="section socials" id="redes" data-track-section="redes" aria-labelledby="redes-title">
       <div class="container">
         <header class="section-head" data-reveal>
           <p class="eyebrow"><svg class="eyebrow-star" aria-hidden="true"><use href="#i-star"/></svg> Conecta con nosotros</p>
@@ -508,7 +509,7 @@
 
         <div class="social-grid" data-reveal>
           <!-- Instagram -->
-          <a class="social-card social-card--ig" data-social="instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
+          <a class="social-card social-card--ig" data-social="instagram" data-track="social_instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
             <span class="ig-sun" aria-hidden="true"></span>
             <div class="ig-copy">
               <div class="social-top">
@@ -541,7 +542,7 @@
           </a>
 
           <!-- Facebook -->
-          <a class="social-card social-card--fb" data-social="facebook" href="https://www.facebook.com/moliendaartesanal" target="_blank" rel="noopener noreferrer">
+          <a class="social-card social-card--fb" data-social="facebook" data-track="social_facebook" href="https://www.facebook.com/moliendaartesanal" target="_blank" rel="noopener noreferrer">
             <div class="social-top">
               <span class="social-glyph"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></span>
               <span class="social-cta social-cta--icon" aria-hidden="true"><span class="cta-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
@@ -555,7 +556,7 @@
           </a>
 
           <!-- TikTok -->
-          <a class="social-card social-card--tt" data-social="tiktok" href="https://www.tiktok.com/@moliendaartesanal" target="_blank" rel="noopener noreferrer">
+          <a class="social-card social-card--tt" data-social="tiktok" data-track="social_tiktok" href="https://www.tiktok.com/@moliendaartesanal" target="_blank" rel="noopener noreferrer">
             <div class="social-top">
               <span class="social-glyph"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></span>
               <span class="social-cta social-cta--icon" aria-hidden="true"><span class="cta-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
@@ -569,7 +570,7 @@
           </a>
 
           <!-- WhatsApp -->
-          <a class="social-card social-card--wa" data-social="whatsapp" href="#contacto">
+          <a class="social-card social-card--wa" data-social="whatsapp" data-track="social_whatsapp" href="#contacto">
             <div class="social-top">
               <span class="social-glyph"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
               <span class="social-cta social-cta--icon" aria-hidden="true"><span class="cta-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
@@ -583,7 +584,7 @@
           </a>
 
           <!-- Bazares -->
-          <a class="social-card social-card--bazaar" href="#bazares">
+          <a class="social-card social-card--bazaar" href="#bazares" data-track="social_bazares">
             <div class="social-top">
               <span class="social-glyph"><svg class="icon" aria-hidden="true"><use href="#i-basket"/></svg></span>
               <span class="social-cta social-cta--icon" aria-hidden="true"><span class="cta-arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></span>
@@ -605,7 +606,7 @@
     </section>
 
     <!-- ===== Temporada ===== -->
-    <section class="section seasons" id="temporada" aria-labelledby="temporada-title">
+    <section class="section seasons" id="temporada" data-track-section="temporada" aria-labelledby="temporada-title">
       <div class="container">
         <header class="section-head section-head--split" data-reveal>
           <div>
@@ -693,7 +694,7 @@
     </section>
 
     <!-- ===== Oficio ===== -->
-    <section class="oficio" id="oficio" aria-labelledby="oficio-title">
+    <section class="oficio" id="oficio" data-track-section="oficio" aria-labelledby="oficio-title">
       <div class="container">
         <div class="oficio-head" data-reveal>
           <div>
@@ -735,7 +736,7 @@
     </section>
 
     <!-- ===== Bazares ===== -->
-    <section class="section bazares" id="bazares" aria-labelledby="bazares-title">
+    <section class="section bazares" id="bazares" data-track-section="bazares" aria-labelledby="bazares-title">
       <div class="container bazares-grid">
         <div class="bazares-copy" data-reveal>
           <p class="eyebrow"><svg class="eyebrow-star" aria-hidden="true"><use href="#i-star"/></svg> Agenda</p>
@@ -759,7 +760,7 @@
             </li>
           </ul>
 
-          <a class="btn btn-primary" data-social="instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-primary" data-social="instagram" data-track="bazares_ver_instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
             <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
             Ver fechas en Instagram
           </a>
@@ -777,7 +778,7 @@
               <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></span>
               <h3>Estamos confirmando fechas.</h3>
               <p>Muy pronto anunciaremos aquí los próximos bazares de la temporada. Síguenos en redes para enterarte antes que nadie.</p>
-              <a class="text-link" data-social="instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
+              <a class="text-link" data-social="instagram" data-track="bazares_enterarme_instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
                 Enterarme por Instagram
                 <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
               </a>
@@ -793,7 +794,7 @@
     </section>
 
     <!-- ===== Contacto ===== -->
-    <section class="contact" id="contacto" aria-labelledby="contacto-title">
+    <section class="contact" id="contacto" data-track-section="contacto" aria-labelledby="contacto-title">
       <div class="container contact-grid">
         <div class="contact-copy" data-reveal>
           <p class="eyebrow eyebrow--light"><svg class="eyebrow-star" aria-hidden="true"><use href="#i-star"/></svg> Hablemos</p>
@@ -802,15 +803,15 @@
         </div>
 
         <div class="contact-actions" data-reveal>
-          <a class="btn btn-cream btn-wide" data-contact="instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
+          <a class="btn btn-cream btn-wide" data-contact="instagram" data-track="contacto_instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer">
             <svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>
             Escríbenos por Instagram
           </a>
-          <a class="btn btn-outline-light btn-wide" data-contact="whatsapp" href="#contacto" hidden>
+          <a class="btn btn-outline-light btn-wide" data-contact="whatsapp" data-track="contacto_whatsapp" href="#contacto" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
             <span>WhatsApp: <span data-whatsapp-display>33 2919 3116</span></span>
           </a>
-          <a class="btn btn-outline-light btn-wide" data-contact="email" href="#contacto" hidden>
+          <a class="btn btn-outline-light btn-wide" data-contact="email" data-track="contacto_email" href="#contacto" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>
             <span data-contact-email>Mándanos un correo</span>
           </a>
@@ -821,10 +822,10 @@
   </main>
 
   <!-- ===== Footer ===== -->
-  <footer class="site-footer">
+  <footer class="site-footer" data-track-section="footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand brand--light" href="#inicio" aria-label="Molienda Artesanal — ir al inicio">
+        <a class="brand brand--light" href="#inicio" aria-label="Molienda Artesanal — ir al inicio" data-track="footer_inicio">
           <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24"><use href="#i-anise"/></svg>
           </span>
@@ -835,10 +836,10 @@
         </a>
         <p>Infusiones y especias de temporada, molidas a mano en pequeños lotes. Del bazar a tu cocina.</p>
         <div class="footer-socials" aria-label="Redes sociales">
-          <a data-social="instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
-          <a data-social="facebook" href="https://www.facebook.com/moliendaartesanal" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
-          <a data-social="tiktok" href="https://www.tiktok.com/@moliendaartesanal" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
-          <a data-social="whatsapp" data-hide-if-empty href="#contacto" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+          <a data-social="instagram" data-track="footer_instagram" href="https://www.instagram.com/molienda.artesanal/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+          <a data-social="facebook" data-track="footer_facebook" href="https://www.facebook.com/moliendaartesanal" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+          <a data-social="tiktok" data-track="footer_tiktok" href="https://www.tiktok.com/@moliendaartesanal" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg class="icon" aria-hidden="true"><use href="#i-tiktok"/></svg></a>
+          <a data-social="whatsapp" data-track="footer_whatsapp" data-hide-if-empty href="#contacto" aria-label="WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
         </div>
       </div>
 
@@ -864,7 +865,7 @@
     </div>
   </footer>
 
-  <a class="to-top" href="#inicio" aria-label="Volver arriba">
+  <a class="to-top" href="#inicio" aria-label="Volver arriba" data-track="volver_arriba">
     <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
 </body>
