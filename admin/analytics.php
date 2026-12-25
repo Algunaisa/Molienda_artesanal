@@ -56,6 +56,12 @@ $campaignLinks = [
         'params' => ['utm_source' => 'qr', 'utm_medium' => 'bazar', 'utm_campaign' => 'bazar_qr'],
     ],
     [
+        'channel' => 'NFC',
+        'type' => 'Tarjeta o sticker NFC',
+        'campaign' => 'tarjeta_nfc',
+        'params' => ['utm_source' => 'nfc', 'utm_medium' => 'physical', 'utm_campaign' => 'tarjeta_nfc'],
+    ],
+    [
         'channel' => 'Google',
         'type' => 'Búsqueda',
         'campaign' => 'google_business',

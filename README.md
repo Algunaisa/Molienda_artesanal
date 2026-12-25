@@ -151,7 +151,7 @@ El panel replica la idea del panel de Urban Arte, adaptado a Molienda Artesanal 
 | `click` | Clics en enlaces y botones (tarjetas de redes, CTA, navegación, footer, WhatsApp, etc.). |
 | `form_submit` | Envíos de formulario (soporte listo para futuros formularios; hoy el sitio no tiene). |
 
-El dashboard muestra: visitas, visitantes únicos, clics totales, clics en redes/contacto, visitantes que regresaron, visitas por día, botones más usados, páginas y dispositivos, fuentes de tráfico, campañas UTM, visitantes recurrentes, mapa de calor por sección y una tabla de enlaces UTM listos para copiar (Instagram, Facebook, TikTok, WhatsApp, QR de bazares, Google y Email). Incluye exportación a CSV por rango de 7, 30 o 90 días.
+El dashboard muestra: visitas, visitantes únicos, clics totales, clics en redes/contacto, visitantes que regresaron, visitas por día, botones más usados, páginas y dispositivos, fuentes de tráfico, campañas UTM, visitantes recurrentes, mapa de calor por sección y una tabla de enlaces UTM listos para copiar (Instagram, Facebook, TikTok, WhatsApp, QR de bazares, NFC, Google y Email). Incluye exportación a CSV por rango de 7, 30 o 90 días.
 
 ### Privacidad
 
@@ -178,7 +178,7 @@ El dashboard muestra: visitas, visitantes únicos, clics totales, clics en redes
 
 La sección **Datos para medir campañas** del dashboard genera enlaces como
 `https://molienda-artesanal.nerisatech.com/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_bio`.
-Úsalos en la biografía de Instagram, publicaciones, WhatsApp, códigos QR de bazares, etc.; el panel mostrará automáticamente la fuente y la campaña. El tracker guarda la atribución en `sessionStorage` durante la sesión de navegación.
+Úsalos en la biografía de Instagram, publicaciones, WhatsApp, códigos QR de bazares, tarjetas o stickers NFC, etc.; el panel mostrará automáticamente la fuente y la campaña. El tracker guarda la atribución en `sessionStorage` durante la sesión de navegación.
 
 ---
 
