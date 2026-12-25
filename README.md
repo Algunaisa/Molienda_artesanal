@@ -20,7 +20,8 @@ Sitio web para **Molienda Artesanal**: infusiones y especias artesanales de temp
 - [x] Imagen para compartir en redes (`assets/og-image.png`) e ícono para iOS.
 - [x] Repositorio en GitHub y script de despliegue por FTP a Hostinger.
 - [x] Instagram real configurado: [@molienda.artesanal](https://www.instagram.com/molienda.artesanal/).
-- [ ] **Contenido real pendiente:** cuentas de Facebook y TikTok (las de ejemplo son `@moliendaartesanal`), capturar WhatsApp, correo y dar de alta los próximos bazares en `js/config.js`.
+- [x] WhatsApp real configurado: 33 2919 3116 (`523329193116` en `js/config.js`); botones y tarjeta abren `wa.me` con mensaje prellenado.
+- [ ] **Contenido real pendiente:** cuentas de Facebook y TikTok (las de ejemplo son `@moliendaartesanal`), correo de contacto y dar de alta los próximos bazares en `js/config.js`.
 - [ ] (Opcional) Sustituir las ilustraciones por fotografías reales de los productos cuando existan.
 
 ---
@@ -64,7 +65,7 @@ window.MOLIENDA_CONFIG = {
     instagram: { url: "https://www.instagram.com/molienda.artesanal/", handle: "@molienda.artesanal" },
     facebook:  { url: "https://www.facebook.com/TU_PAGINA", handle: "Molienda Artesanal" },
     tiktok:    { url: "https://www.tiktok.com/@TU_CUENTA", handle: "@tu_cuenta" },
-    whatsapp: "5215512345678",   // solo dígitos, con lada internacional; "" lo oculta
+    whatsapp: "523329193116",    // 33 2919 3116: solo dígitos con lada internacional; "" lo oculta
     email: "hola@tudominio.com"  // "" oculta el botón de correo
   },
   temporadaActual: "auto",       // o "primavera" | "verano" | "otono" | "invierno"
@@ -175,7 +176,8 @@ El script `deploy/deploy.py`:
 
 - [x] Instagram apunta a la cuenta real <https://www.instagram.com/molienda.artesanal/>.
 - [ ] Reemplazar las URLs y usuarios de Facebook y TikTok en `js/config.js` por las cuentas reales (o vaciarlas si no existen).
-- [ ] Agregar el número de WhatsApp (lada internacional) y el correo en `js/config.js` (o dejarlos vacíos si aún no se usan).
+- [x] Número de WhatsApp agregado: 33 2919 3116 (`523329193116` en `js/config.js`).
+- [ ] Agregar el correo de contacto en `js/config.js` (o dejarlo vacío si aún no se usa).
 - [ ] Capturar la agenda de bazares en `js/config.js`.
 - [ ] Revisar las mezclas y textos de temporada en `index.html`.
 - [ ] Regenerar `assets/og-image.png` si cambia la marca o el texto principal.

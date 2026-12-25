@@ -5,9 +5,10 @@
  *  Edita este archivo para actualizar el contenido dinámico:
  *  redes sociales, WhatsApp, correo y agenda de bazares.
  *
- *  Instagram ya apunta a la cuenta real (@molienda.artesanal).
- *  Facebook y TikTok siguen siendo enlaces de ejemplo
- *  (@moliendaartesanal): cámbialos cuando tengas las cuentas.
+ *  Instagram ya apunta a la cuenta real (@molienda.artesanal) y
+ *  WhatsApp al número real 33 2919 3116. Facebook y TikTok siguen
+ *  siendo enlaces de ejemplo (@moliendaartesanal): cámbialos cuando
+ *  tengas esas cuentas.
  * ============================================================
  */
 window.MOLIENDA_CONFIG = {
@@ -27,10 +28,10 @@ window.MOLIENDA_CONFIG = {
 
     /**
      * WhatsApp: número con lada internacional, solo dígitos.
-     * Ejemplo: "5215512345678" (52 = México, 1 + 10 dígitos).
-     * Déjalo vacío ("") para ocultar los botones de WhatsApp.
+     * 52 = México + 10 dígitos. El número real 33 2919 3116 queda
+     * como "523329193116". Déjalo vacío ("") para ocultar los botones.
      */
-    whatsapp: "",
+    whatsapp: "523329193116",
 
     /**
      * Correo de contacto. Si está vacío ("") se oculta el botón.

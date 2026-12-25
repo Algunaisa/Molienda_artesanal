@@ -31,6 +31,18 @@
     return email ? 'mailto:' + email : '';
   }
 
+  // Formato legible para mostrar el número: 523329193116 -> "33 2919 3116"
+  function waDisplay(value) {
+    var raw = String(value || '').trim();
+    if (!raw) return '';
+    var digits = raw.replace(/\D/g, '');
+    if (digits.length > 10) digits = digits.slice(-10);
+    if (digits.length === 10) {
+      return digits.slice(0, 2) + ' ' + digits.slice(2, 6) + ' ' + digits.slice(6);
+    }
+    return raw;
+  }
+
   function httpUrl(value) {
     var url = String(value || '').trim();
     return /^https?:\/\//i.test(url) ? url : '';
@@ -91,6 +103,15 @@
       var net = redes[el.dataset.handle];
       if (net && net.handle) el.textContent = net.handle;
       else if (el.dataset.fallback) el.textContent = el.dataset.fallback;
+    });
+
+    // Número de WhatsApp con formato legible (ej. 33 2919 3116)
+    var waText = waDisplay(redes.whatsapp);
+    $$('[data-whatsapp-display]').forEach(function (el) {
+      el.textContent = waText;
+    });
+    $$('[data-wa-foot]').forEach(function (el) {
+      el.textContent = waText ? 'Escríbenos al ' + waText : 'Escríbenos';
     });
   }
 
