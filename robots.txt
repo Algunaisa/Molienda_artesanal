@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://molienda-artesanal.nerisatech.com/sitemap.xml

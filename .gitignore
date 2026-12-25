@@ -1,0 +1,15 @@
+# Secretos de despliegue (NO subir a GitHub)
+deploy/.env
+server/.env
+
+# Python
+__pycache__/
+*.pyc
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
