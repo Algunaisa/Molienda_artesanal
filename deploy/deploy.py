@@ -11,6 +11,8 @@ Sigue el mismo esquema que GDLMrClean (GitHub + Hostinger FTP).
 
 from __future__ import annotations
 
+import io
+import re
 import subprocess
 import sys
 from ftplib import FTP, FTP_TLS, error_perm
@@ -47,6 +49,35 @@ def load_env() -> dict[str, str]:
 
 def paso(nombre: str) -> None:
     print(f"\n==> {nombre}")
+
+
+def deploy_version() -> str:
+    """Versión corta para romper caché de CSS/JS (SHA corto de git o timestamp)."""
+    try:
+        r = subprocess.run(
+            ["git", "-C", str(REPO), "rev-parse", "--short", "HEAD"],
+            capture_output=True, text=True,
+        )
+        sha = (r.stdout or "").strip()
+        if r.returncode == 0 and sha:
+            return sha
+    except Exception:
+        pass
+    from datetime import datetime
+    return datetime.now().strftime("%Y%m%d%H%M%S")
+
+
+def versioned_index(version: str) -> bytes:
+    """
+    Devuelve index.html con un ?v=<version> en css/styles.css, js/config.js y js/main.js.
+    Hostinger cachea los estáticos varios días (CDN + navegador); al cambiar la URL
+    con cada deploy, los cambios de config.js / estilos / scripts se ven de inmediato.
+    """
+    html = (REPO / "index.html").read_text(encoding="utf-8")
+    for asset in ("css/styles.css", "js/config.js", "js/main.js"):
+        pattern = re.compile(re.escape(asset) + r"(\?v=[^\"']*)?")
+        html = pattern.sub(lambda m: f"{asset}?v={version}", html)
+    return html.encode("utf-8")
 
 
 def collect_files() -> list[tuple[Path, str]]:
@@ -120,12 +151,19 @@ def upload_ftp(env: dict[str, str]) -> bool:
             if parent:
                 ensure_remote_dir(ftp, parent)
 
+        version = deploy_version()
         subidos = 0
         for local, rel in files:
-            with open(local, "rb") as fh:
-                ftp.storbinary(f"STOR {rel}", fh)
+            if rel == "index.html":
+                # Se sube al final, con los assets versionados para evitar caché vieja.
+                data = versioned_index(version)
+                ftp.storbinary(f"STOR {rel}", io.BytesIO(data))
+                print(f"  subido: {rel} (v={version})")
+            else:
+                with open(local, "rb") as fh:
+                    ftp.storbinary(f"STOR {rel}", fh)
+                print(f"  subido: {rel}")
             subidos += 1
-            print(f"  subido: {rel}")
 
         try:
             ftp.quit()

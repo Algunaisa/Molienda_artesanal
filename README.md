@@ -161,6 +161,7 @@ El script `deploy/deploy.py`:
 - Publica únicamente lo necesario: `index.html`, `css/`, `js/`, `assets/`, `favicon.svg`, `robots.txt` y `sitemap.xml` (no sube `deploy/`, README ni archivos temporales).
 - Crea las carpetas remotas que hagan falta.
 - Sube primero los recursos y al final `index.html`, para que la página nunca apunte a archivos que aún no están.
+- En cada deploy agrega automáticamente `?v=<commit>` a `css/styles.css`, `js/config.js` y `js/main.js` en el `index.html` publicado. Esto evita que la caché de Hostinger (7 días en estáticos) muestre enlaces o estilos viejos después de actualizar.
 - Si el push a GitHub falla, avisa y continúa con la subida por FTP.
 
 ### Notas de Hostinger
