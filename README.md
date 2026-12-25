@@ -19,7 +19,8 @@ Sitio web para **Molienda Artesanal**: infusiones y especias artesanales de temp
 - [x] Agenda de bazares dinámica (si está vacía muestra "Estamos confirmando fechas").
 - [x] Imagen para compartir en redes (`assets/og-image.png`) e ícono para iOS.
 - [x] Repositorio en GitHub y script de despliegue por FTP a Hostinger.
-- [ ] **Contenido real pendiente:** reemplazar las redes de ejemplo (`@moliendaartesanal`), capturar WhatsApp, correo y dar de alta los próximos bazares en `js/config.js`.
+- [x] Instagram real configurado: [@molienda.artesanal](https://www.instagram.com/molienda.artesanal/).
+- [ ] **Contenido real pendiente:** cuentas de Facebook y TikTok (las de ejemplo son `@moliendaartesanal`), capturar WhatsApp, correo y dar de alta los próximos bazares en `js/config.js`.
 - [ ] (Opcional) Sustituir las ilustraciones por fotografías reales de los productos cuando existan.
 
 ---
@@ -60,7 +61,7 @@ Casi todo lo que cambia con el tiempo se edita ahí:
 ```js
 window.MOLIENDA_CONFIG = {
   redes: {
-    instagram: { url: "https://www.instagram.com/TU_CUENTA/", handle: "@tu_cuenta" },
+    instagram: { url: "https://www.instagram.com/molienda.artesanal/", handle: "@molienda.artesanal" },
     facebook:  { url: "https://www.facebook.com/TU_PAGINA", handle: "Molienda Artesanal" },
     tiktok:    { url: "https://www.tiktok.com/@TU_CUENTA", handle: "@tu_cuenta" },
     whatsapp: "5215512345678",   // solo dígitos, con lada internacional; "" lo oculta
@@ -171,7 +172,8 @@ El script `deploy/deploy.py`:
 
 ## Checklist antes de compartir el sitio
 
-- [ ] Reemplazar las URLs y usuarios de Instagram, Facebook y TikTok en `js/config.js` por las cuentas reales.
+- [x] Instagram apunta a la cuenta real <https://www.instagram.com/molienda.artesanal/>.
+- [ ] Reemplazar las URLs y usuarios de Facebook y TikTok en `js/config.js` por las cuentas reales (o vaciarlas si no existen).
 - [ ] Agregar el número de WhatsApp (lada internacional) y el correo en `js/config.js` (o dejarlos vacíos si aún no se usan).
 - [ ] Capturar la agenda de bazares en `js/config.js`.
 - [ ] Revisar las mezclas y textos de temporada en `index.html`.

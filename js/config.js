@@ -5,16 +5,16 @@
  *  Edita este archivo para actualizar el contenido dinámico:
  *  redes sociales, WhatsApp, correo y agenda de bazares.
  *
- *  IMPORTANTE: los enlaces de redes de abajo son de ejemplo
- *  (@moliendaartesanal). Cámbialos por las cuentas reales
- *  antes de compartir el sitio.
+ *  Instagram ya apunta a la cuenta real (@molienda.artesanal).
+ *  Facebook y TikTok siguen siendo enlaces de ejemplo
+ *  (@moliendaartesanal): cámbialos cuando tengas las cuentas.
  * ============================================================
  */
 window.MOLIENDA_CONFIG = {
   redes: {
     instagram: {
-      url: "https://www.instagram.com/moliendaartesanal/",
-      handle: "@moliendaartesanal"
+      url: "https://www.instagram.com/molienda.artesanal/",
+      handle: "@molienda.artesanal"
     },
     facebook: {
       url: "https://www.facebook.com/moliendaartesanal",
